@@ -1,6 +1,38 @@
 @import "tailwindcss";
 
-body { @apply bg-neutral-50 text-neutral-900 antialiased; }
-input, select, textarea { @apply w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm; }
-label { @apply block text-sm font-medium mb-1; }
-.field { @apply mb-4; }
+@theme {
+  --color-paper: #FAF6EC;
+  --color-parchment: #FFFDF6;
+  --color-cream: #F1EAD6;
+  --color-kraft: #D8CBB0;
+  --color-kraftdark: #B4A078;
+  --color-ink: #201A15;
+  --color-inksoft: #57504A;
+  --color-stamp: #BC3F16;
+  --color-stampdark: #9A3412;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display; }
+
+::selection { background: #BC3F16; color: #FAF6EC; }
+:focus-visible { outline: 2px solid #BC3F16; outline-offset: 2px; }
+
+input, select, textarea { @apply w-full rounded-[2px] border border-ink/35 bg-parchment px-3 py-2 text-sm text-ink placeholder:text-ink/35 focus:border-stamp focus:outline-none focus:ring-1 focus:ring-stamp; }
+label { @apply block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70 mb-1.5; }
+.field { @apply mb-5 border-b border-kraft/70 pb-4; }
+.field:last-of-type { border-bottom: 0; }
+
+@layer components {
+  .btn-stamp { @apply inline-block rounded-[2px] border border-stampdark bg-stamp px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-paper shadow-[3px_3px_0_0_#201A15] transition-transform hover:-translate-y-px active:translate-y-0; }
+  .btn-ink { @apply inline-block rounded-[2px] border border-ink bg-ink px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-paper shadow-[3px_3px_0_0_#BC3F16] transition-transform hover:-translate-y-px; }
+  .btn-line { @apply inline-block rounded-[2px] border border-ink bg-transparent px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-cream; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .paper-card { @apply rounded-[3px] border border-ink/60 bg-parchment shadow-[4px_4px_0_0_#E4D9BE]; }
+  .micro { @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em]; }
+  .micro-stamp { @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-stamp; }
+  .rule-double { border-top: 3px double #201A15; }
+}
