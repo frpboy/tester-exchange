@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase, isDemoMode } from "@/lib/supabase";
 import { setDemoUser } from "@/lib/store";
@@ -8,6 +8,11 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    setDemo(isDemoMode);
+  }, []);
 
   async function googleLogin() {
     const sb = getSupabase();
@@ -28,7 +33,7 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md">
       <p className="micro-stamp">Returning members</p>
       <h1 className="mt-1 font-display text-4xl font-bold">Log in</h1>
-      {isDemoMode ? (
+      {demo ? (
         <form onSubmit={demoLogin} className="paper-card mt-6 p-6">
           <p className="mb-4 border border-kraftdark bg-cream p-3 text-sm text-ink">Demo mode login: this is a local demo login only, not real authentication. Configure Supabase to enable Google login.</p>
           <div className="field"><label>Play Store email</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></div>

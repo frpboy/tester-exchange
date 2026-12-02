@@ -1,20 +1,27 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getSupabase, isDemoMode } from "@/lib/supabase";
+import { getSupabase, isDemoMode, isInPreviewMode } from "@/lib/supabase";
 import { getDemoUser, setDemoUser } from "@/lib/store";
 import { PREVIEW_USER } from "@/components/InstallGate";
 
 export default function Nav() {
   const [user, setUser] = useState<string | null>(null);
+  const [demo, setDemo] = useState(false);
   useEffect(() => {
+    setDemo(isDemoMode);
     if (!isDemoMode) {
       const sb = getSupabase();
       sb?.auth.getSession().then(({ data }) => setUser(data.session?.user?.email ?? null));
       const { data: sub } = sb?.auth.onAuthStateChange((_e, s) => setUser(s?.user?.email ?? null)) ?? { data: { subscription: { unsubscribe: () => {} } } };
       return () => sub.subscription.unsubscribe();
     }
-    setUser(getDemoUser());
+    let u = getDemoUser();
+    if (!u && isInPreviewMode()) {
+      setDemoUser(PREVIEW_USER);
+      u = PREVIEW_USER;
+    }
+    setUser(u);
   }, []);
 
   async function logout() {
@@ -60,9 +67,9 @@ export default function Nav() {
           )}
         </nav>
       </div>
-      {isDemoMode && (
+      {demo && (
         <div className="border-t border-kraft bg-cream px-4 py-2 text-center text-sm text-ink">
-          Demo mode: Supabase is not configured, so data is saved only in this browser and login is a local demo login. No real accounts are created.
+          Demo mode: data is saved only in this browser and login is a local demo login. No real accounts are created.
         </div>
       )}
     </header>
