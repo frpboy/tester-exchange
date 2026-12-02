@@ -6,6 +6,30 @@ It is also an installable PWA with Web Push notifications.
 
 Note: the repo and project slug remains `tester-exchange`, the public brand is TesterCircle.
 
+TesterCircle is where developers meet their initial customers and first real users. The
+test-for-test exchange in this README is the mechanism underneath; the full story, including
+the Founding Member role for early users, is in the documentation below.
+
+## Documentation
+
+Full docs live in [docs/](docs/), starting with the [docs index](docs/README.md).
+
+- [Vision and problem](docs/01-vision-and-problem.md): why TesterCircle exists, the issue
+  behind it, Google's 12 testers for 14 days rule, the market gap, the goal, and the plan's
+  what, why, and how.
+- [PRD](docs/02-prd.md): product requirements, personas (including the initial customer),
+  success metrics, MVP scope, and user stories with acceptance criteria.
+- [TRD](docs/03-trd.md): technical requirements, architecture, auth, the install gate, push
+  design, security and privacy, and deployment.
+- [Tech stack](docs/04-tech-stack.md): every technology choice, why it was chosen, free-tier
+  costs, and alternatives considered.
+- [UI and UX](docs/05-ui-ux.md): design principles, brand, screen-by-screen specification,
+  key flows, and copy rules.
+- [Database design](docs/06-database-design.md): every table, field, index, and RLS policy in
+  `supabase/schema.sql`, plus seed data and the credits ledger.
+- [Roadmap and plan](docs/07-roadmap-and-plan.md): the full phased plan, the Founding Member
+  cohort launch, milestones, risks, and the decision log.
+
 ## What is included
 
 - Landing page `/` with how it works, the Google 12 testers for 14 days rule, genuine engagement warning, and FAQ. Public, no install needed.
