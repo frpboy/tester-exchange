@@ -71,11 +71,16 @@ shows platform specific instructions instead of the app content:
 - iOS: Safari, Share, then Add to Home Screen
 - Desktop: install icon in the address bar
 
+Preview mode: the install-gate screen also has a "Preview the app in this tab" button. It sets a local
+flag (`te:preview`), unlocks the app interior in a normal browser tab, and in demo mode signs you in
+with a local demo identity so every page is browsable. Nothing is stored on a server, and real
+Supabase auth is untouched. Exit any time from the preview banner.
+
 Dev bypass: set `NEXT_PUBLIC_ALLOW_BROWSER_MODE=true` in `.env.local` to use the interior in a browser tab while developing.
 A small blue banner shows when the bypass is active. Do not set this in production, or the gate is effectively off.
 
 Manifest: `public/manifest.webmanifest` (name, short_name, standalone display, start_url `/`, theme and background colours,
-192 and 512 icons plus maskable variants in `public/icons/`).
+stamp-mark icons in `public/icons/`).
 Service worker: `public/sw.js`, registered by `components/PwaRegister.tsx`. It caches an app shell and serves
 `public/offline.html` when a navigation fails offline.
 
@@ -150,4 +155,5 @@ npm run build
 - **Reports and moderation** (`reports`, `moderator_actions`, `is_moderator()`): report a listing or a member; a moderator queue at `/moderation` resolves or dismisses, every decision writes an audit row.
 - **Credits hardening** (`adjust_credits()` RPC): all balance changes go through one security-definer Postgres function that writes the ledger row and updates `profiles.credits` atomically. Clients can no longer write `credit_transactions` or change `profiles.credits` (column-level UPDATE revoked, so only `adjust_credits` moves the balance). Demo mode keeps the same rules locally.
 - **Daily reminder cron** (`/api/cron/daily-reminders` + `vercel.json`): runs 01:00 UTC (06:30 IST). One reminder per tester per day naming the apps still owed a check-in; an owner alert when a tester misses 2+ days in a row; dead push subscriptions are cleaned up. Needs `SUPABASE_SERVICE_ROLE_KEY` and VAPID keys in env; without them it returns 503 and sends nothing.
-- **Real brand icons**: stamp-mark PNGs in the Stamp and Seal palette (regular + maskable, 192/512) in `public/icons/`.
+- **Real brand icons**: stamp-mark SVGs in the Stamp and Seal palette (regular + maskable, one file each) in `public/icons/`, wired into the manifest, layout metadata and service worker. The manifest theme colour now follows the brand (`#BC3F16` on paper `#FAF6EC`).
+- **Preview mode and nav restyle** (3 Dec 2026): a temporary "Preview the app in this tab" button on the install gate unlocks every page in a normal browser tab with a local demo login, and the top navigation was rebuilt in the Stamp and Seal palette with fixed-height, baseline-aligned items.
