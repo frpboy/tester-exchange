@@ -272,3 +272,7 @@ create policy "profiles own write" on public.profiles
 drop policy if exists "profiles own update" on public.profiles;
 create policy "profiles own update" on public.profiles
   for update using (auth.uid() = id) with check (auth.uid() = id);
+
+-- Credits column lock: the client can never change the balance directly.
+-- Only the security-definer function adjust_credits() may move it.
+revoke update (credits) on public.profiles from anon, authenticated;
