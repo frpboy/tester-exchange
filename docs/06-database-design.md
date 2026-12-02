@@ -174,7 +174,7 @@ Credits logic (as implemented in app logic in `lib/store.ts` for the MVP):
 Integrity notes:
 
 - The intended invariant is: `profiles.credits` equals the sum of `amount` over the user's
-  `credit_transactions`. The MVP maintains both from app logic in the same flow.
+  `credit_transactions`.
 - Known gap, recorded honestly: nothing in the database stops a modified client from writing
   its own ledger rows or balance, because the RLS policy allows users to write their own
   credit rows (needed for the MVP flows). Moving credit changes into a Postgres function that
@@ -274,3 +274,12 @@ Planned, not in the MVP schema:
 
 Every future change should arrive as a new, dated SQL migration file rather than an edit to
 the original `schema.sql`, once real user data exists.
+
+## Addendum (3 Dec 2026): Phase 2/3 tables shipped
+
+`supabase/schema.sql` now also creates:
+
+- `user_roles` (permanent founding_member / ambassador / moderator rows, public read) with helper `is_moderator(uid)`.
+- `feedback` (one row per app per tester, author-editable, public read).
+- `reports` (reporter sees own, moderators see all via RLS; status open → resolved/dismissed) and `moderator_actions` (audit trail, moderator-only).
+- `adjust_credits(p_user, p_amount, p_reason, p_ref)` security-definer function: the single writer for credits. Clients get SELECT on `credit_transactions` and INSERT/UPDATE on their own `profiles` row only, and **no direct write to `profiles.credits`** (`revoke update (credits)` closes the column; only `adjust_credits` moves the balance). The app calls the RPC instead of writing the ledger. The old "known gap" paragraph above is closed for credit writes.
