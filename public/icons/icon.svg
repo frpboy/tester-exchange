@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FAF6EC"/>
+  <g fill="none" stroke="#BC3F16">
+    <circle cx="256" cy="256" r="200" stroke-width="14"/>
+    <circle cx="256" cy="256" r="187" stroke-width="5"/>
+    <circle cx="256" cy="256" r="124" stroke-width="7" stroke-dasharray="16 18" stroke-linecap="butt"/>
+    <line x1="205" y1="330" x2="307" y2="330" stroke-width="6"/>
+  </g>
+  <text x="256" y="238" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="200" fill="#BC3F16">TC</text>
+  <text x="256" y="310" text-anchor="middle" font-family="'Courier New', monospace" font-weight="700" font-size="30" letter-spacing="6" fill="#BC3F16">EST. 2026</text>
+</svg>

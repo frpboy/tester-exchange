@@ -1,7 +1,7 @@
 /* TesterCircle service worker: offline shell, push, notification clicks. */
 const CACHE = "tester-exchange-v1";
 const OFFLINE_URL = "/offline.html";
-const SHELL = ["/", "/apps", "/signup", OFFLINE_URL, "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const SHELL = ["/", "/apps", "/signup", OFFLINE_URL, "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -51,8 +51,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: "/icons/icon.svg",
+      badge: "/icons/icon.svg",
       data: { url: data.url || "/dashboard" },
     })
   );

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "TesterCircle" },
   icons: {
-    icon: [{ url: "/icons/icon-192.png", sizes: "192x192" }, { url: "/icons/icon-512.png", sizes: "512x512" }],
-    apple: [{ url: "/icons/icon-192.png", sizes: "192x192" }],
+    icon: [{ url: "/icons/icon.svg" }],
+    apple: [{ url: "/icons/icon.svg" }],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#201A15" };
+export const viewport: Viewport = { themeColor: "#FAF6EC" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
