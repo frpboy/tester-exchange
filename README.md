@@ -75,7 +75,7 @@ Dev bypass: set `NEXT_PUBLIC_ALLOW_BROWSER_MODE=true` in `.env.local` to use the
 A small blue banner shows when the bypass is active. Do not set this in production, or the gate is effectively off.
 
 Manifest: `public/manifest.webmanifest` (name, short_name, standalone display, start_url `/`, theme and background colours,
-192 and 512 icons plus maskable variants in `public/icons/`; these are simple placeholder icons, replace them with real brand icons before launch).
+192 and 512 icons plus maskable variants in `public/icons/`).
 Service worker: `public/sw.js`, registered by `components/PwaRegister.tsx`. It caches an app shell and serves
 `public/offline.html` when a navigation fails offline.
 
@@ -87,8 +87,7 @@ Flow: the user turns notifications on in Dashboard settings (`components/PushSet
 The browser requests permission, subscribes via the service worker push manager, and the subscription
 (endpoint, p256dh, auth) is stored in the `push_subscriptions` table (RLS: users can only access their own).
 Sending: `POST /api/push/send` with `{ subscription, title, body, url }`, using the `web-push` package.
-That route is a working stub: wire it to a scheduled job / server function that loads a user's subscriptions
-from `push_subscriptions` (with a service role key, server side only) when you are ready to send real reminders.
+That route is a working stub for one-off sends; the scheduled path is the daily reminder cron below.
 
 Generate VAPID keys once:
 
@@ -128,10 +127,14 @@ Open http://localhost:3000
 1. Import this folder as a Vercel project (or `vercel` from this folder).
 2. Set environment variables in Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
    `NEXT_PUBLIC_SITE_URL` (your production URL), `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`.
+   For the reminder cron also set `SUPABASE_SERVICE_ROLE_KEY` and (recommended) `CRON_SECRET`.
    Leave `NEXT_PUBLIC_ALLOW_BROWSER_MODE` unset or false in production.
 3. Deploy. Then in Supabase URL Configuration, set the Site URL to the production URL.
 4. Custom domain suggestion: `testers.frpboy.in`. Add it in Vercel Domains and add the DNS record it shows you,
    then update `NEXT_PUBLIC_SITE_URL` and the Supabase Site URL to `https://testers.frpboy.in`.
+
+The cron schedule lives in `vercel.json` (`/api/cron/daily-reminders` at 01:00 UTC, 06:30 IST). Vercel calls it
+automatically on Hobby plans; if `CRON_SECRET` is set the route checks the Authorization header.
 
 ## Verify
 
@@ -139,9 +142,12 @@ Open http://localhost:3000
 npm run build
 ```
 
-## Known MVP limits
+## Phase 2/3 additions in this build (3 Dec 2026)
 
-- Credits are enforced in app logic, not yet by a database function. Add a Postgres function / trigger before a public launch with untrusted users.
-- `/api/push/send` sends to one subscription passed in the request. A reminder scheduler (for example a daily Vercel Cron that queries `checkins` and `push_subscriptions`) is the natural next step.
-- Seeded Supabase app IDs are UUIDs, while demo mode uses the slugs `seali` and `scrobblix` for pretty links.
-- No admin moderation UI yet. Manage early listings directly in Supabase Table Editor.
+- **Roles** (`user_roles`): permanent Founding Member, Ambassador, Moderator. Rows are granted by the project owner from the Supabase SQL editor; nothing revokes them. Badge chip component: `components/FoundingBadge.tsx`.
+- **Public member profiles** (`/u/<user_id>`): badge plus reputation numbers computed from records (apps helped launch, check-in reliability, feedback given). Play email addresses are never shown.
+- **Feedback** (`feedback`): one entry per tester per app, editable, shown on the app page for testers who joined. No ratings, no review asks.
+- **Reports and moderation** (`reports`, `moderator_actions`, `is_moderator()`): report a listing or a member; a moderator queue at `/moderation` resolves or dismisses, every decision writes an audit row.
+- **Credits hardening** (`adjust_credits()` RPC): all balance changes go through one security-definer Postgres function that writes the ledger row and updates `profiles.credits` atomically. Clients can no longer write `credit_transactions` or change `profiles.credits` (column-level UPDATE revoked, so only `adjust_credits` moves the balance). Demo mode keeps the same rules locally.
+- **Daily reminder cron** (`/api/cron/daily-reminders` + `vercel.json`): runs 01:00 UTC (06:30 IST). One reminder per tester per day naming the apps still owed a check-in; an owner alert when a tester misses 2+ days in a row; dead push subscriptions are cleaned up. Needs `SUPABASE_SERVICE_ROLE_KEY` and VAPID keys in env; without them it returns 503 and sends nothing.
+- **Real brand icons**: stamp-mark PNGs in the Stamp and Seal palette (regular + maskable, 192/512) in `public/icons/`.
