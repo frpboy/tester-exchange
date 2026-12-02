@@ -1,1 +1,27 @@
-LyoqCiAqIFN0YW1wUHJvZ3Jlc3M6IHRlc3Rlci1wcm9ncmVzcyBtYXJrcyBmb3IgdGhlIFN0YW1wIGFuZCBTZWFsIGRlc2lnbiBzeXN0ZW0uCiAqIEEgcm93IG9mIHN0YW1wLWluayBkb3RzLCBvbmUgcGVyIHRlc3RlciBqb2luZWQsIHByaW50ZWQgaW4gdmVybWlsbGlvbiBsaWtlCiAqIGEgcnViYmVyIHN0YW1wIHJ1bm5pbmcgb3V0OyB0aGUgcmVzdCBzdGF5IGFzIGhvbGxvdyBrcmFmdCBvdXRsaW5lcy4KICovCmV4cG9ydCBmdW5jdGlvbiBUZXN0ZXJEb3RzKHsgY291bnQsIGdvYWwgfTogeyBjb3VudDogbnVtYmVyOyBnb2FsOiBudW1iZXIgfSkgewogIGNvbnN0IGZpbGxlZCA9IE1hdGgubWF4KDAsIE1hdGgubWluKGNvdW50LCBnb2FsKSk7CiAgY29uc3QgcmVtYWluaW5nID0gTWF0aC5tYXgoMCwgZ29hbCAtIGZpbGxlZCk7CiAgY29uc3QgY29tcGxldGUgPSBmaWxsZWQgPj0gZ29hbDsKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAtMiIgcm9sZT0ic3RhdHVzIiBhcmlhLWxhYmVsPXtgJHtmaWxsZWR9IG9mICR7Z29hbH0gdGVzdGVycyBqb2luZWRgfT4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAtMS41Ij4KICAgICAgICB7QXJyYXkuZnJvbSh7IGxlbmd0aDogZmlsbGVkIH0sIChfLCBpKSA9PiAoCiAgICAgICAgICA8c3BhbiBrZXk9e2BmaWxsZWQtJHtpfWB9IGNsYXNzTmFtZT0iaC0yLjUgdy0yLjUgcm91bmRlZC1mdWxsIGJnLXN0YW1wIiAvPgogICAgICAgICkpfQogICAgICAgIHtBcnJheS5mcm9tKHsgbGVuZ3RoOiByZW1haW5pbmcgfSwgKF8sIGkpID0+ICgKICAgICAgICAgIDxzcGFuIGtleT17YG9wZW4tJHtpfWB9IGNsYXNzTmFtZT0iaC0yLjUgdy0yLjUgcm91bmRlZC1mdWxsIGJvcmRlciBib3JkZXIta3JhZnRkYXJrIGJnLXRyYW5zcGFyZW50IiAvPgogICAgICAgICkpfQogICAgICA8L2Rpdj4KICAgICAgPHNwYW4gY2xhc3NOYW1lPXtgbWljcm8gdGV4dC1bMTBweF0gJHtjb21wbGV0ZSA/ICJ0ZXh0LXN0YW1wZGFyayIgOiAidGV4dC1pbmsvNTAifWB9PgogICAgICAgIHtmaWxsZWR9L3tnb2FsfSB7Y29tcGxldGUgPyAiQ09NUExFVEUiIDogIlRFU1RFUlMifQogICAgICA8L3NwYW4+CiAgICA8L2Rpdj4KICApOwp9CgpleHBvcnQgZGVmYXVsdCBUZXN0ZXJEb3RzOwo=
+/**
+ * StampProgress: tester-progress marks for the Stamp and Seal design system.
+ * A row of stamp-ink dots, one per tester joined, printed in vermillion like
+ * a rubber stamp running out; the rest stay as hollow kraft outlines.
+ */
+export function TesterDots({ count, goal }: { count: number; goal: number }) {
+  const filled = Math.max(0, Math.min(count, goal));
+  const remaining = Math.max(0, goal - filled);
+  const complete = filled >= goal;
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="status" aria-label={`${filled} of ${goal} testers joined`}>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {Array.from({ length: filled }, (_, i) => (
+          <span key={`filled-${i}`} className="h-2.5 w-2.5 rounded-full bg-stamp" />
+        ))}
+        {Array.from({ length: remaining }, (_, i) => (
+          <span key={`open-${i}`} className="h-2.5 w-2.5 rounded-full border border-kraftdark bg-transparent" />
+        ))}
+      </div>
+      <span className={`micro text-[10px] ${complete ? "text-stampdark" : "text-ink/50"}`}>
+        {filled}/{goal} {complete ? "COMPLETE" : "TESTERS"}
+      </span>
+    </div>
+  );
+}
+
+export default TesterDots;
